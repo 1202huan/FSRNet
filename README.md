@@ -94,39 +94,9 @@ For an initial single-seed run, temporarily replace the seed list in the corresp
 
 ## FSRNet Training Configuration
 
-The following training settings are shared across the four datasets:
+Training configurations are provided in `scripts/multivariate_detection/detect_label/<DATASET>_script/FSRNet.sh`. Model defaults are defined in [FSRNet.py](./ts_benchmark/baselines/catch/FSRNet.py), and values supplied through `--model-hyper-params` in each script override these defaults.
 
-| Parameter | Configuration Key | Value |
-| --- | --- | --- |
-| Input window length | `seq_len` | 192 |
-| Training window stride | Data loader setting | 1 |
-| Fitting/validation split | Data partition setting | 8:2, chronological |
-| Optimizer | Optimizer setting | Adam |
-| Learning rate | `lr` | 0.0005, constant during training |
-| Batch size | `batch_size` | 128 |
-| Number of frequency subbands | Model architecture | 3 |
-| Target energy quantiles | `band_energy_quantiles` | `[0.6, 0.9]` |
-| Frequency partition mode | `band_mode` | `sensor` |
-| Retained neighbors per variable | `graph_topk` | 6 |
-| Graph enhancement coefficient | `graph_alpha` | 0.5 |
-| Graph learning temperature | `graph_temperature` | 0.7 |
-| Frequency-domain reconstruction loss weight | `auxi_lambda` | 0.05 |
-| Transformer layers | `e_layers` | 2 |
-| Attention heads | `n_heads` | 4 |
-| Validation early-stopping patience | `patience` | 3 |
-
-Dataset-specific settings in the current main experiment scripts are listed below:
-
-| Dataset | Maximum Epochs `num_epochs` | Graph Feature Dimension `graph_dim` | GCN Layers `graph_layers` | Feed-Forward Dimension `d_ff` | `dropout` | Script GPU ID |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SMD | 1 | 64 | 2 | 128 | 0.20 | 2 |
-| PSM | 4 | 64 | 2 | 16 | 0.20 | 0 |
-| MSL | 5 | 64 | 2 | 128 | 0.15 | 0 |
-| GECCO | 5 | 32 | 1 | 128 | 0.15 | 1 |
-
-These values reflect the current `detect_label/<DATASET>_script/FSRNet.sh` files. For network widths and maximum epoch counts not explicitly specified in the paper, follow the corresponding scripts. `num_epochs` sets the training limit; validation-loss-based early stopping may terminate a run earlier. For a single-GPU machine, change `--gpus` in the script to `0`.
-
-Model defaults are defined in [FSRNet.py](./ts_benchmark/baselines/catch/FSRNet.py). Values supplied through `--model-hyper-params` in each `.sh` script override these defaults. To adjust an experiment, edit the corresponding dataset script and record the configuration used for that run.
+Use the corresponding dataset script to configure training epochs, network dimensions, and other training options. `num_epochs` sets the training limit; validation-loss-based early stopping may terminate a run earlier. For a single-GPU machine, change `--gpus` in the script to `0`. Record the configuration used for each experiment alongside its random seed.
 
 ## Training and Evaluation
 
@@ -173,22 +143,7 @@ Each run directory contains raw experiment records and a `test_report.*.csv` rep
 
 ## Baseline Models
 
-The repository includes the following baselines and their main experiment scripts:
-
-| Model | Script Filename |
-| --- | --- |
-| GDN | `GDN.sh` |
-| AnomalyTrans | `AnomalyTransformer.sh` |
-| TFAD | `TFAD.sh` |
-| DCdetector | `DCdetector.sh` |
-| TimesNet | `TimesNet.sh` |
-| PatchTST | `PatchTST.sh` |
-| iTransformer | `iTransformer.sh` |
-| ModernTCN | `ModernTCN.sh` |
-| CATCH | `CATCH.sh` |
-| TFCAD | `TFCAD.sh` |
-
-Each baseline uses the model configuration in its own script. Run the corresponding script to reproduce a baseline on a given dataset, for example:
+Baseline implementations are available under `ts_benchmark/baselines/`, with dataset-specific experiment scripts under `scripts/multivariate_detection/detect_label/`. Each baseline uses the model configuration in its own script. To reproduce a baseline on a given dataset, run the corresponding script, for example:
 
 ```bash
 bash scripts/multivariate_detection/detect_label/SMD_script/GDN.sh

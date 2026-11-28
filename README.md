@@ -182,6 +182,3 @@ FSRNet/
     └── report/                        # Result reporting
 ```
 
-## Acknowledgments
-
-This project builds on the [CATCH](https://github.com/decisionintelligence/CATCH) experiment framework and reuses selected models and shared components from [Time-Series-Library](https://github.com/thuml/Time-Series-Library). We thank the original authors for making their code and experimental resources publicly available.
